@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Software Lab Scale - PT ITS SCALE</title>
+    <link rel="stylesheet" href="../../public/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../public/css/styles.css" />
+  </head>
+  <body>
+    <!-- Header Start -->
+    <section id="header" data-component="header"></section>
+    <!-- Header End -->
+    <div class="d-flex">
+      <section id="sidebar" data-component="sidebar"></section>
+      <main class="main-content w-100 p-4 p-lg-5">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+        >
+          <h5 class="m-0">Riwayat Penimbangan</h5>
+          <div class="input-group" style="max-width: 360px">
+            <span class="input-group-text">Cari</span>
+            <input
+              id="search"
+              type="search"
+              class="form-control"
+              placeholder="Nama formula..."
+            />
+          </div>
+        </div>
+
+        <div id="info" class="text-muted small mb-2 d-none">Memuat…</div>
+
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-2" id="tbl">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 64px">#</th>
+                <th>Waktu</th>
+                <th>Formula</th>
+                <th class="text-end" style="width: 140px">Target (mg)</th>
+                <th class="text-end" style="width: 140px">Aktual (mg)</th>
+                <th class="text-end" style="width: 120px">Selisih</th>
+                <th style="width: 180px">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="empty" class="text-muted small d-none">
+          Belum ada riwayat penimbangan.
+        </div>
+
+        <div class="d-grid mt-3">
+          <button id="load-more" class="btn btn-outline-secondary">
+            Muat lebih banyak
+          </button>
+        </div>
+      </main>
+    </div>
+    <script src="../../public/js/bootstrap.bundle.min.js"></script>
+    <script src="../../components/loadComponents.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

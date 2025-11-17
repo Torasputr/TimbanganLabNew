@@ -1,0 +1,12 @@
+{
+  "mode": "serial",
+  "serial": {
+    "port": "COM4"
+  },
+  "bluetooth": {
+    "name": "",
+    "addr": ""
+  },
+  "toleransi": 1,
+  "stable_time": 3000
+}

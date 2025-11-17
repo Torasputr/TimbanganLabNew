@@ -1,0 +1,6 @@
+node_modules
+backend2
+dist
+backend/dist
+backend/build
+backend/flask_backend.exe

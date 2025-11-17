@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Input Produk & Bahan | Software Timbangan Lab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap -->
+    <link href="../../public/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- App CSS -->
+    <link rel="stylesheet" href="../../public/css/styles.css" />
+  </head>
+
+  <body class="bg-light">
+    <!-- Header Start -->
+    <div data-component="header"></div>
+    <!-- Header End -->
+    <!-- Modal Start -->
+    <div data-component="modal"></div>
+    <!-- Modal End -->
+    <!-- Sidebar + Main Contetn Start -->
+    <div class="d-flex">
+      <!-- Sidebar Start -->
+      <div data-component="sidebar"></div>
+      <!-- Main Content Start -->
+      <div class="main-content w-100 p-5">
+        <h4 class="fw-semibold mb-4">Tambah Produk/Bahan</h4>
+        <!-- Row Input Bahan & Produk Start -->
+        <div class="row g-4">
+          <!-- Produk Start -->
+          <div class="col-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-primary text-white fw-semibold">
+                Tambah Produk
+              </div>
+              <div class="card-body">
+                <form id="produk-form">
+                  <div class="mb-3">
+                    <label for="nama-produk" class="form-label"
+                      >Nama Produk</label
+                    >
+                    <input
+                      type="text"
+                      id="nama-produk"
+                      class="form-control"
+                      placeholder="Masukkan nama produk"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Simpan Produk
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <!-- Produk End -->
+          <div class="col-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-success text-white fw-semibold">
+                Tambah Bahan
+              </div>
+              <div class="card-body">
+                <form id="bahan-form">
+                  <div class="mb-3">
+                    <label for="nama-bahan" class="form-label"
+                      >Nama Bahan</label
+                    >
+                    <input
+                      type="text"
+                      id="nama-bahan"
+                      class="form-control"
+                      placeholder="Masukkan nama bahan"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-success">
+                    Simpan Bahan
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Row Input Bahan & Produk Start -->
+
+        <!-- Row List Bahan & Produk Start -->
+        <div class="row g-4 mt-4">
+          <!-- Tabel Produk Start -->
+          <div class="col-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-light fw-semibold">Daftar Produk</div>
+              <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-items-center">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th style="width: 50px">#</th>
+                      <th>Nama Produk</th>
+                      <th style="width: 100px">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="produk-list">
+                    <tr>
+                      <td>1</td>
+                      <td>Produk Contoh</td>
+                      <td>
+                        <button class="btn btan-sm btn-outline-danger">
+                          Hapus
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Tabel Produk End -->
+          <!-- Tabel Bahan Start -->
+          <div class="col-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-light fw-semibold">Daftar Bahan</div>
+              <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-items-center">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th style="width: 50px">#</th>
+                      <th>Nama Bahan</th>
+                      <th style="width: 100px">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bahan-list">
+                    <tr>
+                      <td>1</td>
+                      <td>Bahan Contoh</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-danger">
+                          Hapus
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Tabel Bahan End -->
+        </div>
+        <!-- Row List Bahan & Produk End -->
+      </div>
+      <!-- Main Content End -->
+    </div>
+    <!-- Sidebar + Main Content End -->
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title">Konfirmasi Hapus</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            Apakah Anda yakin ingin menghapus item ini?
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Batal
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              Ya, Hapus
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../components/loadComponents.js"></script>
+    <script src="../../public/js/bootstrap.bundle.min.js"></script>
+    <script src="./index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "mode": "manual",
+  "serial": {
+    "port": ""
+  },
+  "bluetooth": {
+    "name": "",
+    "addr": ""
+  },
+  "toleransi": 1,
+  "stable_time": 3000
+}

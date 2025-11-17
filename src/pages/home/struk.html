@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiket Penimbangan</title>
+    <link rel="stylesheet" href="../../public/css/bootstrap.min.css" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        margin: 0;
+        padding: 0;
+        font-size: 12px;
+      }
+      .ticket {
+        max-width: 320px;
+        margin: 8px auto;
+        padding: 8px;
+        border: 1px dashed #999;
+      }
+      .title {
+        text-align: center;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .meta {
+        font-size: 11px;
+        color: #555;
+        margin-top: 2px;
+      }
+      .line {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+      }
+      .totals {
+        border-top: 1px dashed #ccc;
+        margin-top: 4px;
+        padding-top: 4px;
+        font-weight: 600;
+      }
+      /* PRINT: lock to Portrait — 50mm wide x 75mm tall */
+      @media print {
+        @page {
+          size: 50mm 75mm;
+          margin: 0;
+        }
+        html,
+        body {
+          width: 50mm;
+          height: 75mm;
+          margin: 0;
+          padding: 0;
+        }
+        .actions {
+          display: none !important;
+          visibility: hidden !important;
+          height: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+        }
+        .ticket {
+          border: none;
+          margin: 0;
+          padding: 1.5mm 2mm;
+          box-sizing: border-box;
+          width: 50mm;
+          height: 75mm;
+          max-width: 50mm;
+          max-height: 75mm;
+          overflow: hidden;
+          transform-origin: top left;
+        }
+        /* Flip 180deg (optional, if driver rotates) */
+        body[data-rotate-180="1"] .ticket {
+          transform: rotate(180deg) translate(-50mm, -75mm);
+        }
+        /* Slightly smaller font on print to fit more */
+        body {
+          font-size: 10px;
+          color: #000;
+        }
+        /* Make text bolder for thermal label readability */
+        .title {
+          font-size: 12px;
+          font-weight: 800;
+          color: #000;
+        }
+        .meta {
+          font-size: 9px;
+          font-weight: 600;
+          color: #000;
+        }
+        .line {
+          font-size: 10px;
+          font-weight: 700;
+          color: #000;
+        }
+        .totals {
+          font-weight: 800;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ticket">
+      <div class="title">ITS Scale - Dosage</div>
+      <div class="meta" id="meta"></div>
+      <hr class="my-2" />
+      <div id="items" class="vstack gap-1"></div>
+      <div class="totals mt-2">
+        <div class="line">
+          <span>Total Target</span><span id="tTarget">0.0000</span>
+        </div>
+        <div class="line">
+          <span>Total Aktual</span><span id="tAktual">0.0000</span>
+        </div>
+        <div class="line">
+          <span>Selisih</span><span id="tDiff">0.0000</span>
+        </div>
+      </div>
+      <div class="meta mt-2">Terima kasih.</div>
+      <div class="actions mt-3 d-grid gap-2">
+        <div class="form-check mb-0">
+          <input class="form-check-input" type="checkbox" id="cbFlip180" />
+          <label class="form-check-label small" for="cbFlip180"
+            >Flip 180° saat print</label
+          >
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnPrint">Print</button>
+        <a class="btn btn-outline-secondary btn-sm" href="./index.html">
+          Kembali ke Beranda
+        </a>
+      </div>
+    </div>
+
+    <script src="../../public/js/bootstrap.bundle.min.js"></script>
+    <script src="./struk.js"></script>
+  </body>
+</html>

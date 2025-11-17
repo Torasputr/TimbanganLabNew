@@ -1,0 +1,80 @@
+:root {
+  --brand-blue: #2b2e83;
+  --brand-blue-900: #1b2262;
+  --brand-red: #e31e24;
+}
+
+/* Header */
+.header .brand-logo {
+  height: clamp(40px, 7vw, 72px);
+  width: auto;
+  object-fit: contain;
+}
+
+.header.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* di atas konten */
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  height: calc(100vh - 100px); /* full tinggi layar - header */
+  position: sticky;
+  top: 56px; /* biar mulai setelah header */
+  background: linear-gradient(180deg, var(--brand-blue-900), var(--brand-blue));
+  color: #ecf1ff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .nav-link {
+  position: relative;
+  color: #e6eaff;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  margin: 2px 0;
+  transition: background 0.15s ease, color 0.15s ease;
+  overflow: hidden; /* biar dekor strip ke-clip rapi */
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.sidebar .nav-link.active {
+  background: var(--brand-blue); /* atau pakai gradient gelap */
+  color: #fff;
+}
+
+.sidebar .sidebar-footer {
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.step-item {
+  transition: background-color 0.3s;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.step-item.sedang {
+  background-color: #cce5ff; /* biru muda */
+}
+
+.step-item.selesai {
+  background-color: #d4edda; /* hijau muda */
+}
+
+.step-item.belum {
+  background-color: #fff3cd; /* kuning muda */
+}

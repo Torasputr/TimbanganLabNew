@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Software Lab Scale - PT ITS SCALE</title>
+    <link rel="stylesheet" href="../../public/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../public/css/styles.css" />
+  </head>
+  <body>
+    <!-- Header Start -->
+    <section id="header" data-component="header"></section>
+    <!-- Header End -->
+    <!-- Modal Section -->
+    <section id="modal" data-component="modal"></section>
+    <!-- Sidebar + Content -->
+    <div class="d-flex">
+      <section id="sidebar" data-component="sidebar"></section>
+      <main class="main-content w-100 p-4 p-lg-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="m-0">Pengaturan Koneksi Timbangan</h5>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <!-- Mode -->
+            <div class="mb-3" style="max-width: 360px">
+              <label class="form-label" for="mode-select">Metode Koneksi</label>
+              <select id="mode-select" class="form-select">
+                <option value="serial" selected>Serial</option>
+                <option value="bluetooth">Bluetooth</option>
+                <option value="manual">Manual/Console</option>
+              </select>
+            </div>
+
+            <!-- Serial -->
+            <div id="panel-serial" class="border rounded p-3 mb-3">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Port Serial</label>
+                  <select id="serial-port" class="form-select">
+                    <option value="">Memuat daftar port...</option>
+                  </select>
+                  <div class="form-text">
+                    Port akan otomatis terdeteksi saat halaman dibuka.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bluetooth -->
+            <div id="panel-bluetooth" class="border rounded p-3 mb-3 d-none">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Perangkat</label>
+                  <input
+                    id="bt-name"
+                    class="form-control"
+                    placeholder="mis. Scale-1234"
+                    list="btDevices"
+                  />
+                  <datalist id="btDevices"></datalist>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Alamat (opsional)</label>
+                  <input
+                    id="bt-addr"
+                    class="form-control"
+                    placeholder="mis. AA:BB:CC:DD:EE:FF"
+                  />
+                </div>
+              </div>
+            </div>
+            <!-- Toleransi & Stable Time -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Toleransi (mg)</label>
+                <input
+                  id="tol-input"
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  placeholder="0.5"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Stable Time (ms)</label>
+                <input
+                  id="stable-input"
+                  type="number"
+                  step="100"
+                  class="form-control"
+                  placeholder="3000"
+                />
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button id="btn-save" class="btn btn-success">Simpan</button>
+              <button id="btn-reset" class="btn btn-outline-danger">
+                Reset ke Default
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ✅ Bootstrap Modal Template -->
+    <div class="modal fade" id="notifModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Notifikasi</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body" id="notifMessage">
+            <!-- Pesan dinamis -->
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="notifOkBtn"
+              class="btn btn-primary"
+              data-bs-dismiss="modal"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../public/js/bootstrap.bundle.min.js"></script>
+    <script src="../../components/loadComponents.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

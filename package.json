@@ -1,0 +1,45 @@
+{
+  "name": "timbanganlab",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "build": {
+    "appId": "com.ptinternasional.timbanganLab",
+    "productName": "TimbanganLab",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "backend2/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend2/",
+        "to": "backend2/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^37.3.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.7"
+  }
+}
